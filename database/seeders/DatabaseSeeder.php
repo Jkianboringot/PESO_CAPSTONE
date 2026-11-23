@@ -21,6 +21,7 @@ class DatabaseSeeder extends Seeder
             AdminUserSeeder::class,
             RoleSeeder::class,
 ApplicantSeeder::class,
+LoadTestAdminSeeder::class,
         ]);
 
     }

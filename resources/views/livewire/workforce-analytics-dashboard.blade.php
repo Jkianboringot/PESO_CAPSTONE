@@ -128,7 +128,6 @@
         <div class="bg-white rounded-xl border p-5" style="border-color: #e2e8f0;">
             <h6 class="font-bold text-sm mb-0.5" style="color: #1e293b;">Top Skills by Registrant Count</h6>
             <p class="text-xs mb-0.5" style="color: #64748b;">Most common skills across all filtered applicants</p>
-            <p class="text-xs mb-3" style="color: #94a3b8;">Type: Horizontal Bar Chart</p>
             <canvas id="skillsChart" height="220"></canvas>
         </div>
 
@@ -136,7 +135,6 @@
         <div class="bg-white rounded-xl border p-5" style="border-color: #e2e8f0;">
             <h6 class="font-bold text-sm mb-0.5" style="color: #1e293b;">Educational Attainment Distribution</h6>
             <p class="text-xs mb-0.5" style="color: #64748b;">Breakdown by highest education level completed</p>
-            <p class="text-xs mb-3" style="color: #94a3b8;">Type: Donut / Doughnut Chart</p>
             <canvas id="eduChart" height="220"></canvas>
         </div>
 
@@ -149,7 +147,6 @@
             New registrations per month
             @if($filterFrom || $filterTo) (selected range) @else (last 12 months) @endif
         </p>
-        <p class="text-xs mb-3" style="color: #94a3b8;">Type: Line Chart</p>
         <canvas id="trendChart" height="90"></canvas>
     </div>
 
@@ -166,7 +163,6 @@
         <div class="bg-white rounded-xl border p-5" style="border-color: #e2e8f0;">
             <h6 class="font-bold text-sm mb-0.5" style="color: #1e293b;">Sex</h6>
             <p class="text-xs mb-0.5" style="color: #64748b;">Filtered applicants by sex</p>
-            <p class="text-xs mb-3" style="color: #94a3b8;">Type: Donut / Doughnut Chart</p>
             <canvas id="sexChart" height="220"></canvas>
         </div>
 
@@ -174,7 +170,6 @@
         <div class="bg-white rounded-xl border p-5" style="border-color: #e2e8f0;">
             <h6 class="font-bold text-sm mb-0.5" style="color: #1e293b;">Civil Status</h6>
             <p class="text-xs mb-0.5" style="color: #64748b;">Filtered applicants by civil status</p>
-            <p class="text-xs mb-3" style="color: #94a3b8;">Type: Donut / Doughnut Chart</p>
             <canvas id="civilChart" height="220"></canvas>
         </div>
 
@@ -182,7 +177,6 @@
         <div class="bg-white rounded-xl border p-5" style="border-color: #e2e8f0;">
             <h6 class="font-bold text-sm mb-0.5" style="color: #1e293b;">Age Groups</h6>
             <p class="text-xs mb-0.5" style="color: #64748b;">Filtered applicants by age bracket</p>
-            <p class="text-xs mb-3" style="color: #94a3b8;">Type: Vertical Bar Chart</p>
             <canvas id="ageChart" height="220"></canvas>
         </div>
 
@@ -193,7 +187,6 @@
     <div class="bg-white rounded-xl border p-5" style="border-color: #e2e8f0;">
         <h6 class="font-bold text-sm mb-0.5" style="color: #1e293b;">Registrants by Barangay (Top 20)</h6>
         <p class="text-xs mb-0.5" style="color: #64748b;">Distribution of applicants per barangay</p>
-        <p class="text-xs mb-3" style="color: #94a3b8;">Type: Vertical Bar Chart</p>
         <canvas id="barangayChart" height="100"></canvas>
     </div>
 
