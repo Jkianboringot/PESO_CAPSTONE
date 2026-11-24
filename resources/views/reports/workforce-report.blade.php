@@ -1,3 +1,30 @@
+@php
+    $logo = null;
+    $logoPath = public_path('pesoLogoLogin.png');
+
+    if (is_file($logoPath)) {
+        $raw  = file_get_contents($logoPath);
+        $info = @getimagesizefromstring($raw);
+
+        if ($info) {
+            if (in_array($info[2], [IMAGETYPE_PNG, IMAGETYPE_JPEG], true)) {
+                $logo = 'data:' . $info['mime'] . ';base64,' . base64_encode($raw);
+            } elseif ($info[2] === IMAGETYPE_WEBP && function_exists('imagecreatefromstring')) {
+                // Dompdf can't read WebP, so convert it to PNG
+                $im = @imagecreatefromstring($raw);
+                if ($im) {
+                    imagealphablending($im, false);
+                    imagesavealpha($im, true);
+                    ob_start();
+                    imagepng($im);
+                    $logo = 'data:image/png;base64,' . base64_encode(ob_get_clean());
+                    imagedestroy($im);
+                }
+            }
+        }
+    }
+@endphp
+
 <!DOCTYPE html>
 <html>
 <head>
@@ -34,9 +61,13 @@
 {{-- ═════════════ HEADER ═════════════ --}}
 <table class="plain">
     <tr>
-        <td style="width:16%; text-align:center;">
-            <div style="border:2px solid #1F4E79; color:#1F4E79; font-weight:bold; font-size:14px; padding:10px 0;">PESO</div>
-        </td>
+<td style="width:16%; text-align:center;">
+    @if($logo)
+        <img src="{{ $logo }}" alt="PESO" style="height:60px;">
+    @else
+        <div style="border:2px solid #1F4E79; color:#1F4E79; font-weight:bold; font-size:14px; padding:10px 0;">PESO</div>
+    @endif
+</td>
         <td style="text-align:center;">
             <div class="small">Republic of the Philippines</div>
             <div class="small">Province of Catanduanes</div>

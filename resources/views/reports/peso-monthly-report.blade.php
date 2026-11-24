@@ -1,13 +1,26 @@
 @php
-     $logoPath = public_path('pesoLogoLogin.png');
     $logo = null;
+    $logoPath = public_path('pesoLogoLogin.png');
+
     if (is_file($logoPath)) {
         $raw  = file_get_contents($logoPath);
         $info = @getimagesizefromstring($raw);
-        // Embed only real PNG or JPEG files. Anything else (such as WebP) is skipped
-        // so the PDF still generates without the logo.
-        if ($info && in_array($info[2], [IMAGETYPE_PNG, IMAGETYPE_JPEG], true)) {
-            $logo = 'data:' . $info['mime'] . ';base64,' . base64_encode($raw);
+
+        if ($info) {
+            if (in_array($info[2], [IMAGETYPE_PNG, IMAGETYPE_JPEG], true)) {
+                $logo = 'data:' . $info['mime'] . ';base64,' . base64_encode($raw);
+            } elseif ($info[2] === IMAGETYPE_WEBP && function_exists('imagecreatefromstring')) {
+                // Dompdf can't read WebP, so convert it to PNG
+                $im = @imagecreatefromstring($raw);
+                if ($im) {
+                    imagealphablending($im, false);
+                    imagesavealpha($im, true);
+                    ob_start();
+                    imagepng($im);
+                    $logo = 'data:image/png;base64,' . base64_encode(ob_get_clean());
+                    imagedestroy($im);
+                }
+            }
         }
     }
 @endphp
@@ -36,10 +49,13 @@
 {{-- ═════════════ HEADER BLOCK ═════════════ --}}
 <table>
     <tr>
-        <td style="width:20%; text-align:center;">
-            @if($logo)<img src="{{ $logo }}" alt="PESO" style="height:44px;"><br>@endif
-            <b style="font-size:8px;">PESO MONTHLY REPORT</b>
-        </td>
+  <td style="width:16%; text-align:center;">
+    @if($logo)
+        <img src="{{ $logo }}" alt="PESO" style="height:60px;">
+    @else
+        <div style="border:2px solid #1F4E79; color:#1F4E79; font-weight:bold; font-size:14px; padding:10px 0;">PESO</div>
+    @endif
+</td>
         <td style="width:58%; text-align:center;">
             Republic of the Philippines<br>
             Department of Labor and Employment<br>
