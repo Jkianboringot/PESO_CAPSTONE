@@ -25,6 +25,10 @@ use App\Livewire\Applicant\EducationEmployment;
 use App\Livewire\Applicant\Profile;
 use App\Livewire\Applicant\Skills;
 use App\Livewire\Applicant\Credentials;
+use App\Livewire\Applicant\RequestEdit;
+use App\Livewire\EditRequests;
+use App\Livewire\EditRequestDetail;
+use App\Http\Controllers\EditRequestFileController;
 use App\Livewire\GeographicalManagement;
 use App\Livewire\MunicipalityManagement;
 use App\Livewire\SkillCategoryManagement;
@@ -69,6 +73,7 @@ Route::prefix('applicant')->name('applicant.')->group(function () {
         Route::get('/skills', Skills::class)->name('skills');
         Route::get('/employment', EducationEmployment::class)->name('employment');
         Route::get('/password', ChangePassword::class)->name('password');
+        Route::get('/edit-request', RequestEdit::class)->name('edit-request');
 
         Route::get('/credentials', Credentials::class)->name('credentials');
     });
@@ -98,6 +103,11 @@ Route::middleware(['auth', 'throttle:60,1'])->group(function () {
         Route::get('/analytics', WorkforceAnalyticsDashboard::class)->name('analytics');
         Route::get('/reports', ReportGenerator::class)->name('reports');
         Route::get('/skills-gap', SkillsGapAnalysis::class)->name('skills-gap');
+        Route::get('/edit-requests', EditRequests::class)->name('edit-requests');
+        Route::get('/edit-requests/{editRequest}', EditRequestDetail::class)->name('edit-requests.show');
+        Route::get('/edit-requests/{editRequest}/file/{type}', [EditRequestFileController::class, 'show'])
+            ->whereIn('type', ['selfie', 'document'])
+            ->name('edit-requests.file');
     });
 
     // ── Admin ONLY ───────────────────────────────────────────────────

@@ -161,7 +161,15 @@
                         <span>Change Password</span>
                     </a>
                 @endif
-            </nav>
+                @if (Route::has('applicant.edit-request'))
+                    <a href="{{ route('applicant.edit-request') }}"
+                        class="nav-link-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm transition-all
+                           {{ request()->routeIs('applicant.edit-request') ? 'nav-link-active text-white font-medium' : 'text-slate-300 hover:text-white' }}">
+                        <i
+                            class="fas fa-file-signature w-4 text-center {{ request()->routeIs('applicant.edit-request') ? 'text-emerald-400' : 'text-slate-400' }}"></i>
+                        <span>Request Edit</span>
+                    </a>
+                @endif
 
             <!-- Sidebar Footer -->
             <div class="px-4 py-4 border-t border-white/10">

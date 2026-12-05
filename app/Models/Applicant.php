@@ -97,6 +97,10 @@ class Applicant extends Authenticatable
     {
         return $this->hasMany(DuplicateFlag::class, 'applicant_id_new');
     }
+    public function editRequests()
+    {
+        return $this->hasMany(EditRequest::class);
+    }
 
     public function scopeActive(Builder $q)
     {
