@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class EditRequest extends Model
 {
-    public const STATUS_PENDING  = 'pending';
+    public const STATUS_PENDING = 'pending';
     public const STATUS_APPROVED = 'approved';
     public const STATUS_REJECTED = 'rejected';
 
@@ -16,15 +16,12 @@ class EditRequest extends Model
     // contact number drive duplicate detection), so they are not listed here
     // as self-serve options; the request is how an applicant asks for them.
     public const FIELDS = [
-        'address'       => 'Address',
-        'email'         => 'Email address',
-        'barangay'      => 'Barangay',
-        'first_name'    => 'First name',
-        'middle_name'   => 'Middle name',
-        'last_name'     => 'Last name',
+        'first_name' => 'First name',
+        'middle_name' => 'Middle name',
+        'last_name' => 'Last name',
         'contact_number' => 'Contact number',
-        'birthdate'     => 'Date of birth',
-        'other'         => 'Other',
+        'birthdate' => 'Date of birth',
+        'civl_status' => 'Civil Status',
     ];
 
     protected $fillable = [
