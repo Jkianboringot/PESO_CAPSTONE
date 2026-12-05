@@ -123,7 +123,7 @@ class RequestEdit extends Component
         } catch (\Throwable $e) {
             report($e);
             $this->removeFiles($selfiePath, $docPath);
-            $this->addError('save', 'Something went wrong. Please try again.');
+            $this->addError('save', 'Something went wrong: ' . $e->getMessage());
             return;
         }
 
