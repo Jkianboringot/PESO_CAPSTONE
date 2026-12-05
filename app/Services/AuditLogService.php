@@ -17,7 +17,7 @@ class AuditLogService {
      */
     public function log(string $action, $model = null, array $changes = []): void {
         AuditLog::create([
-            'user_id'    => Auth::id(), // null for guest (applicant) actions
+            'user_id'    => Auth::guard('web')->id(), // staff only. Applicant actions are null.
             'action'     => $action,
             'model_type' => $model ? class_basename($model) : null,
             'model_id'   => $model?->id,
