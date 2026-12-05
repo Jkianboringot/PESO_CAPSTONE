@@ -7,26 +7,24 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class EditRequest extends Model
 {
-    public const STATUS_PENDING = 'pending';
+    public const STATUS_PENDING  = 'pending';
     public const STATUS_APPROVED = 'approved';
     public const STATUS_REJECTED = 'rejected';
 
-    // Fields an applicant may ask staff to change.
-    // Name, birthdate, and contact number are locked (surname, birthdate, and
-    // contact number drive duplicate detection), so they are not listed here
-    // as self-serve options; the request is how an applicant asks for them.
+    // The only fields an applicant can request a change to.
     public const FIELDS = [
-        'first_name' => 'First name',
-        'middle_name' => 'Middle name',
-        'last_name' => 'Last name',
+        'first_name'     => 'First name',
+        'middle_name'    => 'Middle name',
+        'last_name'      => 'Last name',
         'contact_number' => 'Contact number',
-        'birthdate' => 'Date of birth',
-        'civl_status' => 'Civil Status',
+        'birthdate'      => 'Date of birth',
+        'civil_status'   => 'Civil status',
     ];
 
     protected $fillable = [
         'applicant_id',
         'field_to_change',
+        'new_value',
         'change_details',
         'reason',
         'selfie_path',

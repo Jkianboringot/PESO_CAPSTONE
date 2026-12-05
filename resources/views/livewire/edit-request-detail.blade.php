@@ -29,9 +29,13 @@
                 <dt class="text-slate-500">Sent</dt>
                 <dd class="text-slate-800">{{ $editRequest->created_at->format('M d, Y h:i A') }}</dd>
             </div>
-            <div class="md:col-span-2">
-                <dt class="text-slate-500">What should be changed</dt>
-                <dd class="text-slate-800 whitespace-pre-line">{{ $editRequest->change_details }}</dd>
+            <div>
+                <dt class="text-slate-500">Current value on record</dt>
+                <dd class="text-slate-800">{{ $currentValue ?? '—' }}</dd>
+            </div>
+            <div>
+                <dt class="text-slate-500">Requested value</dt>
+                <dd class="text-slate-800 font-semibold">{{ $editRequest->new_value ?? '—' }}</dd>
             </div>
             <div class="md:col-span-2">
                 <dt class="text-slate-500">Reason</dt>
@@ -66,8 +70,11 @@
                 @error('remark') <p class="text-xs text-red-600 mt-1">{{ $message }}</p> @enderror
             </div>
 
+            @error('approve') <p class="text-sm text-red-600">{{ $message }}</p> @enderror
+
             <p class="text-xs text-slate-500">
-                Approving does not change the applicant record. Make the change yourself in the applicant's record afterwards.
+                Approve saves the requested value to the applicant record and sets the record to Pending, so it is verified again.
+                The duplicate check does not run automatically. If the change may create a duplicate, run Scan in Duplicate Review.
             </p>
 
             <div class="flex justify-end gap-2">
@@ -75,7 +82,7 @@
                     class="text-sm font-medium px-4 py-2 rounded-lg border border-red-200 text-red-700 hover:bg-red-50">
                     Reject
                 </button>
-                <button type="button" wire:click="approve" wire:confirm="Approve this request?"
+                <button type="button" wire:click="approve" wire:confirm="Approve and apply this change?"
                     class="text-sm font-medium px-4 py-2 rounded-lg bg-emerald-600 text-white hover:bg-emerald-700">
                     Approve
                 </button>

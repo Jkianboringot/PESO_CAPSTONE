@@ -20,7 +20,7 @@
         {{-- What to change --}}
         <div>
             <label for="field_to_change" class="block text-sm font-medium text-slate-700 mb-1">Field to change</label>
-            <select id="field_to_change" wire:model="field_to_change"
+            <select id="field_to_change" wire:model.live="field_to_change"
                 class="w-full rounded-lg border-slate-300 text-sm focus:border-blue-500 focus:ring-blue-500">
                 <option value="">Select a field</option>
                 @foreach ($fields as $key => $label)
@@ -29,18 +29,35 @@
             </select>
             @error('field_to_change') <p class="text-xs text-red-600 mt-1">{{ $message }}</p> @enderror
         </div>
-
         <div>
-            <label for="change_details" class="block text-sm font-medium text-slate-700 mb-1">What should be changed?</label>
-            <textarea id="change_details" rows="3" wire:model="change_details"
-                class="w-full rounded-lg border-slate-300 text-sm focus:border-blue-500 focus:ring-blue-500"
-                placeholder="Example: My surname is spelled wrong. It should be Dela Cruz."></textarea>
-            @error('change_details') <p class="text-xs text-red-600 mt-1">{{ $message }}</p> @enderror
+            <label for="new_value" class="block text-sm font-medium text-slate-700 mb-1">New value</label>
+            @if ($field_to_change === '')
+                <p class="text-xs text-slate-500">Choose a field first.</p>
+            @elseif ($field_to_change === 'civil_status')
+                <select id="new_value" wire:model.live="new_value"
+                    class="w-full rounded-lg border-slate-300 text-sm focus:border-blue-500 focus:ring-blue-500">
+                    <option value="">Select civil status</option>
+                    @foreach (\App\Services\ApplicantFieldRules::CIVIL_STATUSES as $status)
+                        <option value="{{ $status }}">{{ $status }}</option>
+                    @endforeach
+                </select>
+            @elseif ($field_to_change === 'birthdate')
+                <input id="new_value" type="date" wire:model.live="new_value"
+                    class="w-full rounded-lg border-slate-300 text-sm focus:border-blue-500 focus:ring-blue-500">
+            @else
+                <input id="new_value" type="text" wire:model.live="new_value"
+                    maxlength="{{ $field_to_change === 'contact_number' ? 11 : 100 }}"
+                    placeholder="{{ $field_to_change === 'contact_number' ? 'Example: 09171234567' : 'Type the new value' }}"
+                    class="w-full rounded-lg border-slate-300 text-sm focus:border-blue-500 focus:ring-blue-500">
+            @endif
+            <p class="text-xs text-slate-500 mt-1">Write it exactly as it should appear on your record.</p>
+            @error('new_value') <p class="text-xs text-red-600 mt-1">{{ $message }}</p> @enderror
         </div>
+
 
         <div>
             <label for="reason" class="block text-sm font-medium text-slate-700 mb-1">Reason for the change</label>
-            <textarea id="reason" rows="3" wire:model="reason"
+            <textarea id="reason" rows="3" wire:model.live="reason"
                 class="w-full rounded-lg border-slate-300 text-sm focus:border-blue-500 focus:ring-blue-500"
                 placeholder="Example: The spelling on my birth certificate is different."></textarea>
             @error('reason') <p class="text-xs text-red-600 mt-1">{{ $message }}</p> @enderror
@@ -283,8 +300,10 @@
 
     captureBtn.addEventListener('click', function () {
         if (doneCount < todo.length) return;
-        canvas.width = video.videoWidth;
-        canvas.height = video.videoHeight;
+        // Scale the selfie down to 640px wide. Smaller file, faster upload.
+        var scale = Math.min(1, 640 / video.videoWidth);
+        canvas.width = Math.round(video.videoWidth * scale);
+        canvas.height = Math.round(video.videoHeight * scale);
         canvas.getContext('2d').drawImage(video, 0, 0, canvas.width, canvas.height);
 
         canvas.toBlob(function (blob) {
