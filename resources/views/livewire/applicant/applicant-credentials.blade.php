@@ -1,21 +1,21 @@
 @php
-    $input = 'mt-1 block w-full rounded-xl border-gray-300 text-sm focus:border-emerald-500 focus:ring-emerald-500';
+    $input = 'mt-1 block w-full rounded-xl border-gray-300 text-sm focus:border-blue-500 focus:ring-blue-500';
     $label = 'block text-sm font-medium text-gray-700';
-    $btn   = 'mt-5 w-full px-5 py-2.5 rounded-xl text-sm font-bold text-white disabled:opacity-60';
-    $grad  = 'background:linear-gradient(90deg,#059669,#0d9488);';
+    $btn   = 'mt-5 w-full px-5 py-2.5 rounded-xl text-sm font-bold text-white disabled:opacity-60 transition-opacity hover:opacity-90';
+    $grad  = 'background:#1a2035;';
     $del   = 'text-xs px-2.5 py-1 rounded-lg border hover:bg-red-50 hover:text-red-600 hover:border-red-200';
 @endphp
 
 <div>
     <div class="mb-6">
         <h1 class="text-xl font-bold" style="color:#1e293b;">
-            <i class="fas fa-award mr-2" style="color:#059669;"></i> Experience &amp; Credentials
+            <i class="fas fa-award mr-2" style="color:#2563eb;"></i> Experience &amp; Credentials
         </h1>
         <p class="text-xs mt-0.5" style="color:#64748b;">Your work history, trainings, seminars and certifications.</p>
     </div>
 
     @if (session('status'))
-        <div class="mb-4 rounded-lg px-4 py-3 text-sm" style="background:#d1fae5; color:#047857;">
+        <div class="mb-4 rounded-lg px-4 py-3 text-sm text-white bg-blue-600">
             <i class="fas fa-circle-check mr-1"></i> {{ session('status') }}
         </div>
     @endif
@@ -55,7 +55,7 @@
 
             <div class="bg-white rounded-xl border border-slate-100 p-6 lg:col-span-2">
                 <h6 class="text-sm font-bold mb-2" style="color:#1e293b;">
-                    <i class="fas fa-briefcase mr-1" style="color:#059669;"></i> Work experience ({{ $works->count() }})
+                    <i class="fas fa-briefcase mr-1" style="color:#2563eb;"></i> Work experience ({{ $works->count() }})
                 </h6>
                 <ul class="divide-y" style="border-color:#f1f5f9;">
                     @forelse ($works as $w)
@@ -107,7 +107,7 @@
 
             <div class="bg-white rounded-xl border border-slate-100 p-6 lg:col-span-2">
                 <h6 class="text-sm font-bold mb-2" style="color:#1e293b;">
-                    <i class="fas fa-chalkboard-user mr-1" style="color:#059669;"></i> Trainings ({{ $trainings->count() }})
+                    <i class="fas fa-chalkboard-user mr-1" style="color:#2563eb;"></i> Trainings ({{ $trainings->count() }})
                 </h6>
                 <ul class="divide-y" style="border-color:#f1f5f9;">
                     @forelse ($trainings as $t)
@@ -156,7 +156,7 @@
 
             <div class="bg-white rounded-xl border border-slate-100 p-6 lg:col-span-2">
                 <h6 class="text-sm font-bold mb-2" style="color:#1e293b;">
-                    <i class="fas fa-users-rectangle mr-1" style="color:#059669;"></i> Seminars ({{ $seminars->count() }})
+                    <i class="fas fa-users-rectangle mr-1" style="color:#2563eb;"></i> Seminars ({{ $seminars->count() }})
                 </h6>
                 <ul class="divide-y" style="border-color:#f1f5f9;">
                     @forelse ($seminars as $s)
@@ -212,7 +212,7 @@
 
             <div class="bg-white rounded-xl border border-slate-100 p-6 lg:col-span-2">
                 <h6 class="text-sm font-bold mb-2" style="color:#1e293b;">
-                    <i class="fas fa-certificate mr-1" style="color:#059669;"></i> Certifications ({{ $certs->count() }})
+                    <i class="fas fa-certificate mr-1" style="color:#2563eb;"></i> Certifications ({{ $certs->count() }})
                 </h6>
                 <ul class="divide-y" style="border-color:#f1f5f9;">
                     @forelse ($certs as $c)

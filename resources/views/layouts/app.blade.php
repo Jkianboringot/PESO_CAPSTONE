@@ -223,7 +223,7 @@
     @if (session('notify'))
         <div x-data="{ show: true }" x-init="setTimeout(() => show = false, 5000)" x-show="show" x-transition
             class="fixed top-4 right-4 z-50 max-w-sm px-4 py-3 rounded-lg shadow-lg text-sm text-white
-                {{ session('notify')['type'] === 'success' ? 'bg-emerald-600' : 'bg-red-600' }}">
+                {{ session('notify')['type'] === 'success' ? 'bg-blue-600' : 'bg-red-600' }}">
             {{ session('notify')['message'] }}
         </div>
     @endif

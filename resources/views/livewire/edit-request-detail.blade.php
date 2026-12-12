@@ -83,7 +83,7 @@
                     Reject
                 </button>
                 <button type="button" wire:click="approve" wire:confirm="Approve and apply this change?"
-                    class="text-sm font-medium px-4 py-2 rounded-lg bg-emerald-600 text-white hover:bg-emerald-700">
+                    class="text-sm font-medium px-4 py-2 rounded-lg bg-blue-600 text-white hover:bg-emerald-700">
                     Approve
                 </button>
             </div>

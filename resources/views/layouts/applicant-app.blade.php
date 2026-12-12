@@ -76,8 +76,8 @@
         }
 
         .nav-link-active {
-            background: linear-gradient(90deg, rgba(16, 185, 129, .28) 0%, rgba(16, 185, 129, .05) 100%);
-            border-left: 3px solid #10b981;
+            background: linear-gradient(90deg, rgba(37, 99, 235, .25) 0%, rgba(37, 99, 235, .05) 100%);
+            box-shadow: inset 3px 0 0 #3b82f6;
         }
 
         .nav-link-item:hover {
@@ -115,7 +115,7 @@
                         class="nav-link-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm transition-all
                            {{ request()->routeIs('applicant.profile') ? 'nav-link-active text-white font-medium' : 'text-slate-300 hover:text-white' }}">
                         <i
-                            class="fas fa-id-card w-4 text-center {{ request()->routeIs('applicant.profile') ? 'text-emerald-400' : 'text-slate-400' }}"></i>
+                            class="fas fa-id-card w-4 text-center {{ request()->routeIs('applicant.profile') ? 'text-blue-400' : 'text-slate-400' }}"></i>
                         <span>My Registration</span>
                     </a>
                 @endif
@@ -125,7 +125,7 @@
                         class="nav-link-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm transition-all
                            {{ request()->routeIs('applicant.skills') ? 'nav-link-active text-white font-medium' : 'text-slate-300 hover:text-white' }}">
                         <i
-                            class="fas fa-screwdriver-wrench w-4 text-center {{ request()->routeIs('applicant.skills') ? 'text-emerald-400' : 'text-slate-400' }}"></i>
+                            class="fas fa-screwdriver-wrench w-4 text-center {{ request()->routeIs('applicant.skills') ? 'text-blue-400' : 'text-slate-400' }}"></i>
                         <span>Skills</span>
                     </a>
                 @endif
@@ -135,17 +135,17 @@
                         class="nav-link-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm transition-all
                            {{ request()->routeIs('applicant.employment') ? 'nav-link-active text-white font-medium' : 'text-slate-300 hover:text-white' }}">
                         <i
-                            class="fas fa-briefcase w-4 text-center {{ request()->routeIs('applicant.employment') ? 'text-emerald-400' : 'text-slate-400' }}"></i>
+                            class="fas fa-briefcase w-4 text-center {{ request()->routeIs('applicant.employment') ? 'text-blue-400' : 'text-slate-400' }}"></i>
                         <span>Education &amp; Employment</span>
                     </a>
                 @endif
-                
+
                 @if (Route::has('applicant.credentials'))
                             <a href="{{ route('applicant.credentials') }}"
                                 class="nav-link-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm transition-all
                        {{ request()->routeIs('applicant.credentials') ? 'nav-link-active text-white font-medium' : 'text-slate-300 hover:text-white' }}">
                                 <i
-                                    class="fas fa-award w-4 text-center {{ request()->routeIs('applicant.credentials') ? 'text-emerald-400' : 'text-slate-400' }}"></i>
+                                    class="fas fa-award w-4 text-center {{ request()->routeIs('applicant.credentials') ? 'text-blue-400' : 'text-slate-400' }}"></i>
                                 <span>Experience &amp; Credentials</span>
                             </a>
                 @endif
@@ -157,7 +157,7 @@
                         class="nav-link-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm transition-all
                            {{ request()->routeIs('applicant.password') ? 'nav-link-active text-white font-medium' : 'text-slate-300 hover:text-white' }}">
                         <i
-                            class="fas fa-key w-4 text-center {{ request()->routeIs('applicant.password') ? 'text-emerald-400' : 'text-slate-400' }}"></i>
+                            class="fas fa-key w-4 text-center {{ request()->routeIs('applicant.password') ? 'text-blue-400' : 'text-slate-400' }}"></i>
                         <span>Change Password</span>
                     </a>
                 @endif
@@ -166,7 +166,7 @@
                         class="nav-link-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm transition-all
                            {{ request()->routeIs('applicant.edit-request') ? 'nav-link-active text-white font-medium' : 'text-slate-300 hover:text-white' }}">
                         <i
-                            class="fas fa-file-signature w-4 text-center {{ request()->routeIs('applicant.edit-request') ? 'text-emerald-400' : 'text-slate-400' }}"></i>
+                            class="fas fa-file-signature w-4 text-center {{ request()->routeIs('applicant.edit-request') ? 'text-blue-400' : 'text-slate-400' }}"></i>
                         <span>Request Edit</span>
                     </a>
                 @endif
@@ -175,7 +175,7 @@
             <div class="px-4 py-4 border-t border-white/10">
                 <div class="flex items-center gap-2">
                     <div class="w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold text-white"
-                        style="background:#059669;">
+                        style="background:#2563eb;">
                         {{ strtoupper(substr($applicant->first_name ?? 'A', 0, 1)) }}
                     </div>
                     <div class="flex-1 min-w-0">
@@ -209,7 +209,7 @@
 
                 <div class="flex items-center gap-3">
                     <span class="text-xs font-medium px-2.5 py-1 rounded-full"
-                        style="background:#d1fae5; color:#047857;">
+                        style="background:#dbeafe; color:#1d4ed8;">
                         <i class="fas fa-user mr-1"></i> {{ $fullName }}
                     </span>
                     <form method="POST" action="{{ route('applicant.logout') }}">

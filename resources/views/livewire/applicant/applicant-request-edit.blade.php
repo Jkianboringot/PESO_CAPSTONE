@@ -10,7 +10,7 @@
     </div>
 
     @if (session('status'))
-        <div class="rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800">
+        <div class="rounded-lg px-4 py-3 text-sm text-white bg-blue-600">
             {{ session('status') }}
         </div>
     @endif
@@ -85,14 +85,15 @@
                     Start camera
                 </button>
                 <button type="button" id="lv-capture" disabled
-                    class="text-sm font-medium px-4 py-2 rounded-lg bg-blue-600 text-white hover:bg-blue-700 disabled:opacity-50">
+                    class="text-sm font-medium px-4 py-2 rounded-lg text-white transition-opacity hover:opacity-90 disabled:opacity-50"
+                    style="background:#1a2035;">
                     Capture selfie
                 </button>
             </div>
         </div>
 
         @if ($selfie)
-            <p class="text-sm text-emerald-700">Selfie received.</p>
+            <p class="text-sm text-blue-700">Selfie received.</p>
         @endif
         @error('selfie') <p class="text-xs text-red-600">{{ $message }}</p> @enderror
 
@@ -116,7 +117,8 @@
 
         <div class="flex justify-end">
             <button type="submit" wire:loading.attr="disabled"
-                class="text-sm font-medium px-5 py-2 rounded-lg bg-blue-600 text-white hover:bg-blue-700 disabled:opacity-50">
+                class="text-sm font-medium px-5 py-2 rounded-lg text-white transition-opacity hover:opacity-90 disabled:opacity-50"
+                style="background:#1a2035;">
                 <span wire:loading.remove>Send request</span>
                 <span wire:loading>Sending...</span>
             </button>
